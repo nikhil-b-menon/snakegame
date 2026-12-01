@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake — Nikhil</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1 class="title">Snake</h1>
+          <p class="subtitle">TypeScript &middot; HTML5 Canvas</p>
+        </div>
+        <button
+          id="wall-mode-btn"
+          class="mode-pill"
+          type="button"
+          aria-pressed="false"
+          title="Toggle between classic solid walls and wrap-around borders"
+        >
+          Walls: Solid
+        </button>
+      </header>
+
+      <section class="hud" aria-label="Game statistics">
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <strong id="score-value" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">High Score</span>
+          <strong id="high-score-value" class="stat-value accent">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Level</span>
+          <strong id="level-value" class="stat-value">1</strong>
+        </div>
+      </section>
+
+      <section class="board-wrapper" aria-label="Snake game board">
+        <canvas
+          id="game-canvas"
+          width="480"
+          height="480"
+          aria-label="Snake playfield"
+        ></canvas>
+
+        <div id="overlay" class="overlay" role="dialog" aria-live="polite">
+          <div class="overlay-card">
+            <h2 id="overlay-title" class="overlay-title">Ready to Play</h2>
+            <p id="overlay-subtitle" class="overlay-subtitle">
+              Use Arrow keys or WASD to move. Press Space or P to pause.
+            </p>
+            <button id="overlay-action-btn" class="primary-btn" type="button">
+              Start Game
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls-bar">
+        <p class="hint">
+          <kbd>&uarr;&darr;&larr;&rarr;</kbd> or <kbd>WASD</kbd> Move &middot;
+          <kbd>Space</kbd>/<kbd>P</kbd> Pause &middot;
+          <kbd>R</kbd> Restart
+        </p>
+
+        <div class="dpad" aria-label="On-screen directional controls">
+          <button
+            class="dpad-btn dpad-up"
+            type="button"
+            data-dir="up"
+            aria-label="Move up"
+          >
+            &#9650;
+          </button>
+          <button
+            class="dpad-btn dpad-left"
+            type="button"
+            data-dir="left"
+            aria-label="Move left"
+          >
+            &#9664;
+          </button>
+          <button
+            id="touch-pause-btn"
+            class="dpad-btn dpad-center"
+            type="button"
+            aria-label="Pause or resume game"
+          >
+            &#9208;
+          </button>
+          <button
+            class="dpad-btn dpad-right"
+            type="button"
+            data-dir="right"
+            aria-label="Move right"
+          >
+            &#9654;
+          </button>
+          <button
+            class="dpad-btn dpad-down"
+            type="button"
+            data-dir="down"
+            aria-label="Move down"
+          >
+            &#9660;
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
