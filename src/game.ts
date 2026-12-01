@@ -41,14 +41,14 @@ export const DEFAULT_CONFIG: GameConfig = {
   wrapWalls: false,
 };
 
-const DIRECTION_VECTORS: Record<Direction, Point> = {
+export const DIRECTION_VECTORS: Record<Direction, Point> = {
   up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
   left: { x: -1, y: 0 },
   right: { x: 1, y: 0 },
 };
 
-const OPPOSITE_DIRECTION: Record<Direction, Direction> = {
+export const OPPOSITE_DIRECTION: Record<Direction, Direction> = {
   up: "down",
   down: "up",
   left: "right",
